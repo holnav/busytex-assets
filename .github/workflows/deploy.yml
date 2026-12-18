@@ -1,0 +1,49 @@
+# BusyTeX 엔진 파일을 GitHub Pages로 배포한다.
+# 큰 파일(최대 93MB)은 저장소에 넣지 않고, 배포할 때마다 TeXlyre 공식 릴리스에서
+# 내려받아 SHA-256을 확인한 뒤 수정 없이 사이트에 올린다(setup.sh).
+name: Deploy BusyTeX assets
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 공식 릴리스 내려받기 및 체크섬 확인
+        run: bash setup.sh
+
+      - name: 사이트 구성
+        run: |
+          mkdir -p _site
+          cp -r busytex index.html NOTICE.md README.md LICENSE setup.sh _site/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
