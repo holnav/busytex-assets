@@ -24,7 +24,7 @@ LaTeX ⇄ Typst 변환기의 브라우저 내 LaTeX 컴파일(PDF 미리보기)�
   - 라이브러리: <https://github.com/TeXlyre/texlyre-busytex/tree/assets-v1.4.1> (npm `texlyre-busytex@1.4.1`)
   - WebAssembly 빌드: <https://github.com/TeXlyre/texlyre-busytex-build> (2026년 8월 게시된 `v2026.1.0` 및 빌드 릴리스)
   - TeX Live 소스: <https://tug.org/texlive/svn/>, CTAN 미러
-- 위 소스를 계속 받을 수 있도록 이 저장소 관리자가 사본(포크)을 유지합니다: **[여기에 포크한 저장소 주소를 적으세요]**
+- 위 소스를 계속 받을 수 있도록 이 저장소 관리자가 사본(포크)을 유지합니다: <https://github.com/holnav-archive/texlyre-busytex>, <https://github.com/holnav-archive/texlyre-busytex-build>
 
 소스를 받을 수 없게 된 경우 이 저장소의 이슈로 요청하면 제공합니다.
 
