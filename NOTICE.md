@@ -13,7 +13,7 @@ LaTeX ⇄ Typst 변환기의 브라우저 내 LaTeX 컴파일(PDF 미리보기)�
 | Biber | `busytex/biber*` | Artistic License 2.0 | <https://github.com/plk/biber> |
 
 각 TeX Live 패키지의 라이선스는 해당 파일 머리말과 CTAN의 패키지 페이지(`https://ctan.org/pkg/<패키지 이름>`)에 적혀 있습니다.
-압축 파일 안에 들어 있던 라이선스·고지 파일은 `busytex/licenses/`에 그대로 보관합니다.
+공식 배포본의 압축 파일에는 라이선스 파일이 따로 들어 있지 않아, 주요 구성 요소의 라이선스 전문을 각 공식 소스에서 가져와 [`licenses/`](licenses/README.md)에 두었습니다.
 
 ## 대응 소스 코드 (AGPL-3.0 제6조)
 
@@ -22,7 +22,7 @@ LaTeX ⇄ Typst 변환기의 브라우저 내 LaTeX 컴파일(PDF 미리보기)�
 - 배포본: <https://github.com/TeXlyre/texlyre-busytex/releases/tag/assets-v1.4.1> (`busytex-assets.tar.gz`, SHA-256 `4f63731fe4ec9238d877846074ab424350add6f6e956944def389e6752d2c78b`)
 - 대응 소스:
   - 라이브러리: <https://github.com/TeXlyre/texlyre-busytex/tree/assets-v1.4.1> (npm `texlyre-busytex@1.4.1`)
-  - WebAssembly 빌드: <https://github.com/TeXlyre/texlyre-busytex-build> (2026년 8월 게시된 `v2026.1.0` 및 빌드 릴리스)
+  - WebAssembly 빌드: <https://github.com/TeXlyre/texlyre-busytex-build> 커밋 [`d45c17b`](https://github.com/TeXlyre/texlyre-busytex-build/tree/d45c17bf9e9cff60b1092024730561b51777d453) (2026년 10월 16일). 엔진은 2026년 8월 `v2026.1.0` 소스로 빌드된 것이고, `busytex_pipeline.js`만 이 커밋의 수정본입니다. 두 시점 사이에 바뀐 빌드 소스는 이 파일뿐입니다.
   - TeX Live 소스: <https://tug.org/texlive/svn/>, CTAN 미러
 - 위 소스를 계속 받을 수 있도록 이 저장소 관리자가 사본(포크)을 유지합니다: <https://github.com/holnav-archive/texlyre-busytex>, <https://github.com/holnav-archive/texlyre-busytex-build>
 
@@ -30,7 +30,7 @@ LaTeX ⇄ Typst 변환기의 브라우저 내 LaTeX 컴파일(PDF 미리보기)�
 
 ## 수정 여부
 
-수정하지 않았습니다. 엔진 파일은 배포할 때마다 위 공식 배포본에서 내려받아 체크섬을 확인한 뒤 그대로 올립니다. 이 저장소가 직접 작성한 파일은 `README.md`, `NOTICE.md`, `index.html`, `setup.sh`, `.github/workflows/deploy.yml`뿐이며, 이 파일들은 BusyTeX의 일부가 아닙니다.
+수정하지 않았습니다. 엔진 파일은 배포할 때마다 위 공식 배포본에서 내려받아 체크섬을 확인한 뒤 그대로 올립니다. 이 저장소가 직접 작성한 파일은 `README.md`, `NOTICE.md`, `index.html`, `setup.sh`, `.github/workflows/deploy.yml`, `licenses/README.md`뿐이며, 이 파일들은 BusyTeX의 일부가 아닙니다.
 
 ## 상표
 
